@@ -2,256 +2,342 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Forms | Gentelella</title>
 
 	<link rel="stylesheet" href="assets/styles/fonts.css">
 	<link rel="stylesheet" href="assets/styles/main.css">
+	<link rel="stylesheet" href="assets/styles/sidebar.css">
+	<link rel="stylesheet" href="assets/styles/top-nav.css">
+	<link rel="stylesheet" href="assets/styles/body.css">
 	<script src="assets/scripts/main.js" defer></script>
 </head>
 <body>
-
-<div class="row">
-	<aside class="sidebar" id="sidebar">
-		<div class="sidebar__brand">
-			<div class="sidebar__logo">G</div>
-			<div class="sidebar__name sidebar__detail">Gentelella <small>v4</small></div>
-		</div>
-		<nav class="sidebar__nav navigation accordion">
-			<p class="navigation__label sidebar__detail">General</p>
-			<div class="navigation__group">
-				<button class="navigation__link accordion__toggle" type="button" aria-controls="dashboards-menu"
-				        aria-expanded="false" title="Dashboards">
-					<svg aria-hidden="true">
-						<use href="assets/sprite.svg#icon-dashboards"/>
-					</svg>
-					<span class="sidebar__detail">Dashboards</span>
-				</button>
-				<div class="accordion__panel is-collapsed" id="dashboards-menu">
-					<div class="navigation__submenu sidebar__detail">
-						<a href="#">Operations</a>
-						<a href="#">Analytics</a>
-						<a href="#">Sales</a>
-						<a href="#">System health</a>
+	<div class="dashboard">
+		<aside class="sidebar" id="sidebar">
+			<div class="sidebar__brand">
+				<div class="sidebar__logo">G</div>
+				<div class="sidebar__name sidebar__detail">Gentelella <small>v4</small></div>
+			</div>
+			<nav class="sidebar__nav navigation accordion">
+				<p class="navigation__label sidebar__detail">General</p>
+				<div class="navigation__group">
+					<button class="navigation__link accordion__toggle" type="button" aria-controls="dashboards-menu"
+					        aria-expanded="false" title="Dashboards">
+						<svg aria-hidden="true">
+							<use href="assets/sprite.svg#icon-dashboards"/>
+						</svg>
+						<span class="sidebar__detail">Dashboards</span>
+					</button>
+					<div class="accordion__panel accordion__panel--collapsed" id="dashboards-menu">
+						<div class="navigation__submenu sidebar__detail">
+							<a class="navigation__sublink" href="#">Operations</a>
+							<a class="navigation__sublink" href="#">Analytics</a>
+							<a class="navigation__sublink" href="#">Sales</a>
+							<a class="navigation__sublink" href="#">System health</a>
+						</div>
 					</div>
 				</div>
-			</div>
 
-			<div class="navigation__group">
-				<button class="navigation__link accordion__toggle" type="button" aria-controls="forms-menu"
-				        aria-expanded="true" title="Forms">
-					<svg aria-hidden="true">
-						<use href="assets/sprite.svg#icon-forms"/>
-					</svg>
-					<span class="sidebar__detail">Forms</span>
-					<span class="navigation__badge sidebar__detail">Hot</span>
-				</button>
-				<div class="accordion__panel" id="forms-menu">
-					<div class="navigation__submenu sidebar__detail">
-						<a href="#" aria-current="page">General</a>
-						<a href="#">Advanced controls</a>
-						<a href="#">Buttons</a>
-						<a href="#">Upload</a>
-						<a href="#">Validation</a>
-						<a href="#">Wizard</a>
+				<div class="navigation__group">
+					<button class="navigation__link accordion__toggle" type="button" aria-controls="forms-menu"
+					        aria-expanded="true" title="Forms">
+						<svg aria-hidden="true">
+							<use href="assets/sprite.svg#icon-forms"/>
+						</svg>
+						<span class="sidebar__detail">Forms</span>
+						<span class="navigation__badge sidebar__detail">Hot</span>
+					</button>
+					<div class="accordion__panel" id="forms-menu">
+						<div class="navigation__submenu sidebar__detail">
+							<a class="navigation__sublink" href="#" aria-current="page">General</a>
+							<a class="navigation__sublink" href="#">Advanced controls</a>
+							<a class="navigation__sublink" href="#">Buttons</a>
+							<a class="navigation__sublink" href="#">Upload</a>
+							<a class="navigation__sublink" href="#">Validation</a>
+							<a class="navigation__sublink" href="#">Wizard</a>
+						</div>
 					</div>
 				</div>
-			</div>
-		</nav>
-
-		<div class="sidebar__footer">
-			<button class="account" type="button" popovertarget="account-menu"
-			        aria-label="Aigars Silkalns, account menu">
-				<span class="account__avatar">A</span>
-				<span class="account__info sidebar__detail">Aigars Silkalns <small>Admin</small></span>
-				<svg class="account__more sidebar__detail" aria-hidden="true">
-					<use href="assets/sprite.svg#icon-more-vertical"/>
-				</svg>
-			</button>
-			<div class="dropdown" id="account-menu" popover>
-				<a href="#">Profile</a>
-				<a href="#">Account settings</a>
-				<a href="#">Theme generator</a>
-				<a href="#">Help &amp; support</a>
-				<a href="#">Lock screen</a>
-				<a href="#">Sign out</a>
-			</div>
-		</div>
-	</aside>
-	<div class="main-content">
-		<header class="header">
-			<button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar"
-			        aria-expanded="true">
-				<span aria-hidden="true"></span>
-			</button>
-			<nav class="breadcrumb">
-				<a href="#">Home</a>
-				<span aria-hidden="true">›</span>
-				<a href="#">Forms</a>
-				<span aria-hidden="true">›</span>
-				<span aria-current="page">General</span>
 			</nav>
-			<div class="header__actions">
-				<button class="header__bell" type="button" popovertarget="notifications" aria-label="Notifications"
-				        title="Notifications">
-					<svg aria-hidden="true">
-						<use href="assets/sprite.svg#icon-bell"/>
+
+			<div class="sidebar__footer">
+				<button class="account" type="button" popovertarget="account-menu"
+				        aria-label="Aigars Silkalns, account menu">
+					<span class="account__avatar">A</span>
+					<span class="account__info sidebar__detail">Aigars Silkalns <small>Admin</small></span>
+					<svg class="account__more sidebar__detail" aria-hidden="true">
+						<use href="assets/sprite.svg#icon-more-vertical"/>
 					</svg>
 				</button>
-				<div class="dropdown notifications" id="notifications" popover>
-					<div class="notifications__header">
-						<strong>Notifications</strong>
-						<span class="notifications__count" aria-live="polite">3 new</span>
-						<button class="notifications__read-all" type="button">Mark all read</button>
-					</div>
-					<button class="notifications__item is-unread" type="button">
-						<svg class="notifications__icon notifications__icon--info" aria-hidden="true">
-							<use href="assets/sprite.svg#icon-info"/>
-						</svg>
-						<span class="notifications__body"><strong>Stripe</strong>Payment of $499.00 received</span>
-						<small>2m</small>
-					</button>
-					<button class="notifications__item is-unread" type="button">
-						<svg class="notifications__icon notifications__icon--check" aria-hidden="true">
-							<use href="assets/sprite.svg#icon-check"/>
-						</svg>
-						<span class="notifications__body"><strong>GitHub</strong>PR #248 ready for review</span>
-						<small>14m</small>
-					</button>
-					<button class="notifications__item is-unread" type="button">
-						<svg class="notifications__icon notifications__icon--alert" aria-hidden="true">
-							<use href="assets/sprite.svg#icon-alert"/>
-						</svg>
-						<span class="notifications__body"><strong>Linear</strong>GEN-128 marked as urgent</span>
-						<small>1h</small>
-					</button>
-					<button class="notifications__item" type="button">
-						<svg class="notifications__icon notifications__icon--info" aria-hidden="true">
-							<use href="assets/sprite.svg#icon-info"/>
-						</svg>
-						<span class="notifications__body"><strong>Vercel</strong>Deployment succeeded in 28s</span>
-						<small>3h</small>
-					</button>
-					<button class="notifications__item" type="button">
-						<svg class="notifications__icon notifications__icon--info" aria-hidden="true">
-							<use href="assets/sprite.svg#icon-info"/>
-						</svg>
-						<span class="notifications__body"><strong>Notion</strong>You were mentioned in Q2 OKRs</span>
-						<small>Yesterday</small>
-					</button>
-					<a class="notifications__footer" href="#">View all notifications</a>
+				<div class="dropdown" id="account-menu" popover>
+					<a href="#">Profile</a>
+					<a href="#">Account settings</a>
+					<a href="#">Theme generator</a>
+					<a href="#">Help &amp; support</a>
+					<a href="#">Lock screen</a>
+					<a href="#">Sign out</a>
 				</div>
-				<button class="header__avatar" type="button" popovertarget="account-menu" aria-label="Account menu"
-				        title="Account menu">A
+			</div>
+		</aside>
+		<div class="dashboard__main">
+			<header class="top-nav">
+				<button class="top-nav__toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar"
+				        aria-expanded="true">
+					<span></span>
 				</button>
-			</div>
-		</header>
-		<main class="page">
-			<div class="page__header">
-				<p>UI</p>
-				<h1>Forms</h1>
-			</div>
-
-			<div class="page__grid">
-				<section class="card" id="profile">
-					<div class="card__header">
-						<h2>Profile</h2>
-						<p>Avatar upload, names, bio.</p>
+				<nav class="breadcrumb">
+					<a href="#">Home</a>
+					<span class="breadcrumb__separator" aria-hidden="true">›</span>
+					<a href="#">Forms</a>
+					<span class="breadcrumb__separator" aria-hidden="true">›</span>
+					<span aria-current="page">General</span>
+				</nav>
+				<div class="top-nav__actions">
+					<button class="top-nav__bell" type="button" popovertarget="notifications" aria-label="Notifications">
+						<svg aria-hidden="true">
+							<use href="assets/sprite.svg#icon-bell"/>
+						</svg>
+					</button>
+					<div class="dropdown notifications" id="notifications" popover>
+						<div class="notifications__header">
+							<strong>Notifications</strong>
+							<span class="notifications__count">3 new</span>
+							<button class="notifications__read-all" type="button">Mark all read</button>
+						</div>
+						<button class="notifications__item notifications__item--unread" type="button">
+							<svg class="notifications__icon" aria-hidden="true">
+								<use href="assets/sprite.svg#icon-info"/>
+							</svg>
+							<span class="notifications__body"><strong>Stripe</strong>Payment of $499.00 received</span>
+							<small>2m</small>
+						</button>
+						<button class="notifications__item notifications__item--unread" type="button">
+							<svg class="notifications__icon notifications__icon--check" aria-hidden="true">
+								<use href="assets/sprite.svg#icon-check"/>
+							</svg>
+							<span class="notifications__body"><strong>GitHub</strong>PR #248 ready for review</span>
+							<small>14m</small>
+						</button>
+						<button class="notifications__item notifications__item--unread" type="button">
+							<svg class="notifications__icon notifications__icon--alert" aria-hidden="true">
+								<use href="assets/sprite.svg#icon-alert"/>
+							</svg>
+							<span class="notifications__body"><strong>Linear</strong>GEN-128 marked as urgent</span>
+							<small>1h</small>
+						</button>
+						<button class="notifications__item" type="button">
+							<svg class="notifications__icon" aria-hidden="true">
+								<use href="assets/sprite.svg#icon-info"/>
+							</svg>
+							<span class="notifications__body"><strong>Vercel</strong>Deployment succeeded in 28s</span>
+							<small>3h</small>
+						</button>
+						<button class="notifications__item" type="button">
+							<svg class="notifications__icon" aria-hidden="true">
+								<use href="assets/sprite.svg#icon-info"/>
+							</svg>
+							<span class="notifications__body"><strong>Notion</strong>You were mentioned in Q2 OKRs</span>
+							<small>Yesterday</small>
+						</button>
+						<a class="notifications__footer" href="#">View all notifications</a>
 					</div>
-					<div class="card__body">
-						<div class="profile">
-							<label class="profile__avatar" for="photo">
-								A
-								<img alt="Profile photo" hidden>
-								<svg aria-hidden="true">
-									<use href="assets/sprite.svg#icon-camera"/>
-								</svg>
+					<button class="top-nav__avatar" type="button" popovertarget="account-menu" aria-label="Account menu">A</button>
+				</div>
+			</header>
+			<main class="page">
+				<div class="page__header">
+					<p class="page__eyebrow">UI</p>
+					<h1 class="page__title">Forms</h1>
+				</div>
+
+				<div class="project">
+					<section class="card">
+						<div class="card__header">
+							<h2 class="card__title">New project</h2>
+							<p class="card__description">Tell us about the project you're starting.</p>
+						</div>
+						<form class="card__body" id="project-form">
+							<label class="field">Project name *
+								<input name="name" required placeholder="e.g. Acme website redesign">
 							</label>
-							<div>
-								<strong>Aigars Silkalns</strong>
-								<p>Owner · aigars@example.com</p>
-								<label class="profile__upload">Upload new photo
-									<input id="photo" type="file" accept="image/*">
+							<div class="field-row">
+								<label class="field">Client
+									<select name="client">
+										<option value="">Select a client</option>
+										<option>Acme Corp</option>
+										<option>Acme Studio</option>
+									</select>
+								</label>
+								<label class="field">Budget (USD)
+									<span class="field__group">
+										<span class="field__prefix">$</span>
+										<input class="input-number" name="budget" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="25000">
+									</span>
 								</label>
 							</div>
-						</div>
-
-						<div class="field-row">
-							<label class="field">First name
-								<input type="text" autocomplete="given-name" value="Aigars">
-							</label>
-							<label class="field">Last name
-								<input type="text" autocomplete="family-name" value="Silkalns">
-							</label>
-						</div>
-						<label class="field" for="username">Username
-							<span class="field__group">
-								<span class="field__prefix" aria-hidden="true">colorlib.com/</span>
-								<input id="username" type="text" autocomplete="username" value="aigars">
-							</span>
-						</label>
-						<label class="field">Bio
-							<textarea rows="3" placeholder="A few words about yourself…">Founder of Colorlib. Building Gentelella v4.</textarea>
-						</label>
-					</div>
-				</section>
-
-				<section class="card" id="security">
-					<div class="card__header">
-						<h2>Account security</h2>
-						<p>Password, 2FA, password strength.</p>
-					</div>
-					<div class="card__body">
-						<label class="field">Current password
-							<span class="field__group">
-								<svg aria-hidden="true"><use href="assets/sprite.svg#icon-lock"/></svg>
-								<input type="password" autocomplete="current-password" value="••••••••">
-							</span>
-						</label>
-						<div class="field">
-							<label for="new-password">New password</label>
-							<div class="field__group">
-								<svg aria-hidden="true">
-									<use href="assets/sprite.svg#icon-lock"/>
-								</svg>
-								<input id="new-password" type="password" autocomplete="new-password"
-								       value="Goat-Stapler99!" placeholder="At least 12 characters">
+							<div class="field-row" data-date-range>
+								<label class="field">Start date
+									<input name="start" type="date" data-start>
+								</label>
+								<label class="field">End date
+									<input name="end" type="date" data-end>
+								</label>
 							</div>
-							<meter id="strength" min="0" max="4" value="4" aria-labelledby="strength-label"></meter>
-							<p class="field__hint"><span id="strength-label">Strength</span>: <strong
-									id="strength-text">Strong</strong> · 12+ chars, mixed case, number, symbol</p>
+							<label class="field">Description
+								<textarea name="description" rows="3"></textarea>
+							</label>
+							<fieldset class="field">
+								<legend>Visibility</legend>
+								<div class="visibility">
+									<label class="visibility__option">
+										<input type="radio" name="visibility" value="private" checked>
+										<span>Private</span>
+									</label>
+									<label class="visibility__option">
+										<input type="radio" name="visibility" value="team">
+										<span>Team</span>
+									</label>
+									<label class="visibility__option">
+										<input type="radio" name="visibility" value="public">
+										<span>Public</span>
+									</label>
+								</div>
+								<p class="field__hint">Private projects are invite-only. Public projects are accessible by link.</p>
+							</fieldset>
+							<div class="field">
+								<label for="tag-entry">Tags</label>
+								<div class="tag-field" data-tags="Web, Design, Q2">
+									<input id="tag-entry" placeholder="Add tag…">
+								</div>
+								<p class="field__hint">Press Enter to add a tag.</p>
+							</div>
+							<div class="project__actions">
+								<button class="project__button" type="button">Save as draft</button>
+								<button class="project__button project__button--primary" type="button">Create project</button>
+							</div>
+						</form>
+					</section>
+					<aside class="project__notes">
+						<section class="card">
+							<div class="card__header">
+								<h2 class="card__title">Tips</h2>
+							</div>
+							<ul class="card__body">
+								<li>Pick a project name that reads clearly in notifications.</li>
+								<li>Review the budget as the scope changes.</li>
+								<li>Use tags to group related projects.</li>
+							</ul>
+						</section>
+						<section class="card">
+							<div class="card__header">
+								<h2 class="card__title">Need help?</h2>
+							</div>
+							<p class="card__body">Ask your workspace administrator for help setting up your project.</p>
+						</section>
+					</aside>
+				</div>
+
+				<div class="page__grid">
+					<section class="card" id="profile">
+						<div class="card__header">
+							<h2 class="card__title">Profile</h2>
+							<p class="card__description">Avatar upload, names, bio.</p>
 						</div>
-						<div class="field">
-							<label for="two-factor">Two-factor authentication</label>
-							<label class="switch">
-								<input id="two-factor" type="checkbox" checked>
-								<span>Enabled — codes from authenticator app</span>
+						<div class="card__body">
+							<div class="profile">
+								<label class="profile__avatar" for="photo">
+									A
+									<img alt="Profile photo" hidden>
+									<svg aria-hidden="true">
+										<use href="assets/sprite.svg#icon-camera"/>
+									</svg>
+								</label>
+								<div>
+									<strong class="profile__name">Aigars Silkalns</strong>
+									<p class="profile__meta">Owner · aigars@example.com</p>
+									<label class="profile__upload">Upload new photo
+										<input id="photo" type="file" accept="image/*">
+									</label>
+								</div>
+							</div>
+
+							<div class="field-row">
+								<label class="field">First name
+									<input type="text" autocomplete="given-name" value="Aigars">
+								</label>
+								<label class="field">Last name
+									<input type="text" autocomplete="family-name" value="Silkalns">
+								</label>
+							</div>
+							<label class="field">Username
+								<span class="field__group">
+									<span class="field__prefix" aria-hidden="true">colorlib.com/</span>
+									<input id="username" type="text" autocomplete="username" value="aigars">
+								</span>
+							</label>
+							<label class="field">Bio
+								<textarea rows="3" placeholder="A few words about yourself…">Founder of Colorlib. Building Gentelella v4.</textarea>
 							</label>
 						</div>
-						<fieldset class="field">
-							<legend>Verify with one-time code</legend>
-							<div class="otp">
-								<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1"
-								       placeholder="·" autocomplete="one-time-code">
-								<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2"
-								       placeholder="·">
-								<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3"
-								       placeholder="·">
-								<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4"
-								       placeholder="·">
-								<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5"
-								       placeholder="·">
-								<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6"
-								       placeholder="·">
+					</section>
+
+					<section class="card" id="security">
+						<div class="card__header">
+							<h2 class="card__title">Account security</h2>
+							<p class="card__description">Password, 2FA, password strength.</p>
+						</div>
+						<div class="card__body">
+							<label class="field">Current password
+								<span class="field__group">
+									<svg aria-hidden="true">
+										<use href="assets/sprite.svg#icon-lock"/>
+									</svg>
+									<input type="password" autocomplete="current-password" value="••••••••">
+								</span>
+							</label>
+							<div class="field">
+								<label for="new-password">New password</label>
+								<div class="field__group">
+									<svg aria-hidden="true">
+										<use href="assets/sprite.svg#icon-lock"/>
+									</svg>
+									<input id="new-password" type="password" autocomplete="new-password"
+									       value="Goat-Stapler99!" placeholder="At least 12 characters">
+								</div>
+								<meter id="strength" min="0" max="4" value="4"></meter>
+								<p class="field__hint"><label for="strength">Strength</label>: <strong id="strength-text">Strong</strong> · 12+ chars, mixed case, number, symbol</p>
 							</div>
-						</fieldset>
-					</div>
-				</section>
-			</div>
-		</main>
+							<div class="field">
+								<label for="two-factor">Two-factor authentication</label>
+								<label class="switch">
+									<input id="two-factor" type="checkbox" checked>
+									<span>Enabled — codes from authenticator app</span>
+								</label>
+							</div>
+							<fieldset class="field">
+								<legend>Verify with one-time code</legend>
+								<div class="otp">
+									<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1"
+									       placeholder="·" autocomplete="one-time-code">
+									<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2"
+									       placeholder="·">
+									<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3"
+									       placeholder="·">
+									<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4"
+									       placeholder="·">
+									<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5"
+									       placeholder="·">
+									<input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6"
+									       placeholder="·">
+								</div>
+							</fieldset>
+						</div>
+					</section>
+				</div>
+			</main>
+		</div>
+		<div class="dashboard__backdrop"></div>
 	</div>
-	<div class="sidebar-backdrop" tabindex="-1"></div>
-</div>
-
 </body>
 </html>

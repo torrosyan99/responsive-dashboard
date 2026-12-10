@@ -1,60 +1,47 @@
-// Sidebar
-const toggle = document.querySelector('.sidebar-toggle');
-const sidebar = document.querySelector('.sidebar');
-
-if (sidebar && toggle) {
+function initSidebar(sidebar) {
+  const toggle = document.querySelector('.top-nav__toggle');
+  const backdrop = document.querySelector('.dashboard__backdrop');
   const mobile = matchMedia('(max-width: 768px)');
 
-  function setSidebar(open) {
-    sidebar.classList.toggle('is-open', open);
-    sidebar.classList.toggle('is-compact', !mobile.matches && !open);
-    toggle.setAttribute('aria-expanded', String(open));
+  function setExpanded(expanded) {
+    sidebar.classList.toggle('sidebar--open', expanded);
+    sidebar.classList.toggle('sidebar--compact', !expanded && !mobile.matches);
+    toggle.setAttribute('aria-expanded', String(expanded));
   }
 
-  toggle.addEventListener('click', () => setSidebar(!sidebar.classList.contains('is-open')));
-
-  document.querySelector('.sidebar-backdrop')?.addEventListener('click', () => setSidebar(false));
-
+  toggle.addEventListener('click', () => {
+    setExpanded(toggle.getAttribute('aria-expanded') === 'false');
+  });
+  backdrop.addEventListener('click', () => setExpanded(false));
   sidebar.addEventListener('click', (event) => {
-    const button = event.target.closest('.accordion__toggle');
-    if (!button || sidebar.classList.contains('is-open')) return;
-
-    event.stopPropagation();
-    setSidebar(true);
-    setAccordion(button, true);
+    if (event.target.closest('.accordion__toggle')) setExpanded(true);
   });
 
-  mobile.addEventListener('change', () => setSidebar(!mobile.matches));
-  setSidebar(!mobile.matches);
+  function syncViewport() {
+    setExpanded(!mobile.matches);
+  }
+
+  mobile.addEventListener('change', syncViewport);
+  syncViewport();
 }
 
-// Accordion
-function setPanelExpanded(button, expanded) {
-  const panel = document.getElementById(button.getAttribute('aria-controls'));
-  button.setAttribute('aria-expanded', String(expanded));
-  panel?.classList.toggle('is-collapsed', !expanded);
-}
+function initAccordion(accordion) {
+  accordion.addEventListener('click', (event) => {
+    const toggle = event.target.closest('.accordion__toggle');
+    if (!toggle || toggle.closest('.accordion') !== accordion) return;
 
-function setAccordion(button, open) {
-  const accordion = button.closest('.accordion');
+    const collapsed = toggle.getAttribute('aria-expanded') === 'false';
+    const expand = collapsed || Boolean(toggle.closest('.sidebar--compact'));
+    for (const button of accordion.querySelectorAll('.accordion__toggle')) {
+      if (button.closest('.accordion') !== accordion) continue;
 
-  accordion.querySelectorAll('.accordion__toggle').forEach((item) => {
-    if (item.closest('.accordion') !== accordion) return;
-
-    setPanelExpanded(item, item === button && open);
+      const expanded = button === toggle && expand;
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-expanded', String(expanded));
+      panel.classList.toggle('accordion__panel--collapsed', !expanded);
+    }
   });
 }
-
-document.querySelectorAll('.accordion__toggle').forEach((button) => {
-  setPanelExpanded(button, button.getAttribute('aria-expanded') === 'true');
-});
-
-document.addEventListener('click', (event) => {
-  const button = event.target.closest('.accordion__toggle');
-  if (!button || !button.closest('.accordion')) return;
-
-  setAccordion(button, button.getAttribute('aria-expanded') === 'false');
-});
 
 // Profile photo
 document.querySelector('#photo')?.addEventListener('change', (event) => {
@@ -81,7 +68,8 @@ document.querySelector('#new-password')?.addEventListener('input', (event) => {
     /\d/.test(value),
     /[^a-z\d]/i.test(value)
   ];
-  const score = value ? Math.max(1, checks.filter(Boolean).length) : 0;
+  const passed = checks.filter(Boolean).length;
+  const score = value.length ? Math.max(1, passed) : 0;
 
   document.querySelector('#strength').value = score;
   document.querySelector('#strength-text').textContent = ['—', 'Weak', 'Fair', 'Good', 'Strong'][score];
@@ -119,4 +107,137 @@ function initOtp(group) {
   });
 }
 
+// Digits-only text fields
+document.addEventListener('input', (event) => {
+  const input = event.target;
+  if (!input.matches('input.input-number') || event.isComposing) return;
+
+  const digits = input.value.replace(/\D/g, '');
+  if (digits === input.value) return;
+
+  const caret = input.value.slice(0, input.selectionStart).replace(/\D/g, '').length;
+  input.value = digits;
+  input.setSelectionRange(caret, caret);
+});
+
+// Tag fields
+function initTagField(field) {
+  const entry = field.querySelector('input');
+  const tags = new Set();
+
+  function addTag(value) {
+    const tag = value.trim();
+    if (!tag || tags.has(tag)) return;
+    tags.add(tag);
+
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'tag-field__tag';
+    chip.textContent = tag;
+    chip.setAttribute('aria-label', 'Remove ' + tag);
+    chip.addEventListener('click', () => {
+      tags.delete(tag);
+      chip.remove();
+      entry.focus();
+    });
+    entry.before(chip);
+  }
+
+  (field.dataset.tags || '').split(',').forEach(addTag);
+  entry.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    addTag(entry.value);
+    entry.value = '';
+  });
+}
+
+// Date ranges
+function initDateRange(range) {
+  const start = range.querySelector('[data-start]');
+  const end = range.querySelector('[data-end]');
+
+  function updateMinimum() {
+    end.min = start.value;
+  }
+
+  start.addEventListener('input', updateMinimum);
+  updateMinimum();
+}
+
+// Older browsers position the open menu against the button that opened it.
+function initDropdownFallback() {
+  let active = null;
+
+  function closeDropdown() {
+    if (!active) return;
+
+    active.menu.hidden = true;
+    active.trigger.setAttribute('aria-expanded', 'false');
+    active = null;
+  }
+
+  function positionDropdown() {
+    if (!active) return;
+
+    const { menu, trigger } = active;
+    const bounds = trigger.getBoundingClientRect();
+    const margin = 8;
+    const gap = 4;
+    const above = bounds.top - gap - margin;
+    const below = window.innerHeight - bounds.bottom - gap - margin;
+    menu.style.maxHeight = Math.max(0, above, below) + 'px';
+
+    const fitsBelow = below >= menu.offsetHeight || below >= above;
+    const top = fitsBelow ? bounds.bottom + gap : bounds.top - menu.offsetHeight - gap;
+    const rightLimit = window.innerWidth - menu.offsetWidth - margin;
+    const left = Math.min(bounds.right - menu.offsetWidth, rightLimit);
+    menu.style.top = Math.max(margin, top) + 'px';
+    menu.style.left = Math.max(margin, left) + 'px';
+  }
+
+  for (const trigger of document.querySelectorAll('[popovertarget]')) {
+    const id = trigger.getAttribute('popovertarget');
+    const menu = document.getElementById(id);
+    if (!menu?.matches('.dropdown')) continue;
+
+    if (menu.hasAttribute('popover')) {
+      document.body.append(menu);
+      menu.removeAttribute('popover');
+      menu.classList.add('dropdown--fallback');
+      menu.hidden = true;
+    }
+
+    trigger.removeAttribute('popovertarget');
+    trigger.setAttribute('aria-controls', id);
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', () => {
+      const alreadyOpen = active?.trigger === trigger;
+      closeDropdown();
+      if (alreadyOpen) return;
+
+      active = { menu, trigger };
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      positionDropdown();
+      menu.querySelector('a')?.focus();
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!active) return;
+    if (active.trigger.contains(event.target) || active.menu.contains(event.target)) return;
+    closeDropdown();
+  });
+  window.addEventListener('resize', positionDropdown);
+  window.addEventListener('scroll', positionDropdown, true);
+}
+
+document.querySelectorAll('.sidebar').forEach(initSidebar);
+document.querySelectorAll('.accordion').forEach(initAccordion);
+document.querySelectorAll('.tag-field').forEach(initTagField);
+document.querySelectorAll('[data-date-range]').forEach(initDateRange);
 document.querySelectorAll('.otp').forEach(initOtp);
+
+const nativeDropdowns = 'showPopover' in HTMLElement.prototype && CSS.supports('position-area', 'bottom span-all');
+if (!nativeDropdowns) initDropdownFallback();
