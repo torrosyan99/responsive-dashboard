@@ -278,6 +278,10 @@
 }
 
 @media (max-width: 768px) {
+    body:has(.sidebar--open) {
+        overflow: hidden;
+    }
+
     .sidebar {
         position: fixed;
         inset: 0 auto 0 0;
